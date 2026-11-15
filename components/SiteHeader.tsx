@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 
@@ -20,9 +21,14 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-red-600 text-sm font-extrabold tracking-tight text-white">
-            SSC
-          </span>
+          <Image
+            src="/logo-circle.png"
+            alt="Spider Sports Club logo"
+            width={40}
+            height={40}
+            className="h-10 w-10 rounded-full object-cover"
+            priority
+          />
           <span className="text-lg font-bold tracking-tight text-white">
             Spider Sports Club
           </span>
