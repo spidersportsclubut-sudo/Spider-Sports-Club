@@ -6,6 +6,9 @@ import { useState } from 'react'
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/programs', label: 'Programs' },
+  { href: '/about', label: 'About' },
+  { href: '/leadership', label: 'Leadership' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/register', label: 'Register' },
   { href: '/login', label: 'Team Login' },
 ]

@@ -3,33 +3,16 @@ import Link from 'next/link'
 import {
   CITIES,
   CLUB,
-  DEMO_TEAMS,
   DNA_PILLARS,
   FEE_FACTS,
+  FORM_LINKS,
   FOUNDER_BIO,
+  NEWS_UPDATES,
   PHILOSOPHY,
   DIVISIONS,
 } from '@/lib/data'
-import type { Team } from '@/lib/types'
-import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
-
-async function getTeams(): Promise<
-  Pick<Team, 'id' | 'name' | 'division' | 'city'>[]
-> {
-  try {
-    const supabase = await createClient()
-    const { data, error } = await supabase
-      .from('teams')
-      .select('id, name, division, city')
-      .order('name')
-    if (error || !data) throw error ?? new Error('No teams returned')
-    return data
-  } catch {
-    return DEMO_TEAMS
-  }
-}
 
 function Section({
   children,
@@ -69,9 +52,7 @@ function SectionHeading({
   )
 }
 
-export default async function Home() {
-  const teams = await getTeams()
-
+export default function Home() {
   return (
     <div className="bg-zinc-950">
       {/* Hero */}
@@ -151,6 +132,33 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* Latest updates */}
+      <Section>
+        <SectionHeading
+          kicker="Latest updates"
+          title="What's new at SSC"
+          sub="Short updates from the club — check back weekly."
+        />
+        <ul className="space-y-4">
+          {NEWS_UPDATES.map((update) => (
+            <li
+              key={`${update.date}-${update.title}`}
+              className="rounded-xl border border-zinc-800 bg-zinc-900 p-6"
+            >
+              <p className="text-sm font-semibold uppercase tracking-widest text-red-500">
+                {update.date}
+              </p>
+              <h3 className="mt-2 text-lg font-bold text-white">
+                {update.title}
+              </h3>
+              <p className="mt-1 leading-relaxed text-zinc-300">
+                {update.body}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       {/* DNA pillars */}
       <Section>
@@ -251,12 +259,12 @@ export default async function Home() {
         </Section>
       </section>
 
-      {/* Our teams */}
+      {/* Our teams — forming now */}
       <Section>
         <SectionHeading
           kicker="Our Teams"
-          title="SSC teams on the pitch"
-          sub="Squads currently representing the club across the valley."
+          title="Teams forming now"
+          sub="Winter indoor teams are forming now — U12, U14, U16, girls and boys. We meet and play. One dedicated coach per team."
         />
         <div className="mb-10">
           <Image
@@ -268,17 +276,27 @@ export default async function Home() {
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {teams.map((team) => (
+          {DIVISIONS.map((division) => (
             <div
-              key={team.id}
-              className="rounded-xl border border-zinc-800 bg-zinc-900 p-6"
+              key={division}
+              className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 text-center"
             >
-              <h3 className="text-lg font-bold text-white">{team.name}</h3>
+              <p className="text-lg font-bold text-white">{division}</p>
               <p className="mt-1 text-sm text-zinc-400">
-                {team.division} · {team.city}
+                Forming now · Winter indoor
               </p>
             </div>
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <a
+            href={FORM_LINKS.interest}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block rounded-md bg-red-600 px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-red-700"
+          >
+            Tell us you&apos;re in — interest form
+          </a>
         </div>
       </Section>
 
@@ -355,8 +373,8 @@ export default async function Home() {
             Ready to wear the badge?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-red-100">
-            Tryouts are the first step on the SSC pathway. Join a club where
-            character comes first.
+            Winter indoor teams are forming now. Meet and play with us —
+            join a club where character comes first.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link

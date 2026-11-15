@@ -14,7 +14,7 @@ export const CLUB = {
   lateFee: 50,
   paymentWindow: 'the 1st and the 5th of each month',
   maxPlayersPerTeam: 18,
-  trainingFrequency: 'Twice a week, with an optional 3rd session',
+  trainingFrequency: 'Twice a week',
   sessionLength: '90-minute',
   matchDays: 'Weekends',
 } as const
@@ -146,6 +146,48 @@ export const FEE_FACTS = [
   `Due between ${CLUB.paymentWindow} to avoid a $${CLUB.lateFee} late fee`,
   '6–12 month non-refundable agreements',
   'Early termination penalty equals 2 months of club fees',
+]
+
+/** Public Google Forms — player interest and leadership applications. */
+export const FORM_LINKS = {
+  interest:
+    'https://docs.google.com/forms/d/e/1FAIpQLSdzQQeBXevm9ukDgIZDl2qOdfAwsQeE0-PQwd4BibNL4bgvyg/viewform',
+  director:
+    'https://docs.google.com/forms/d/e/1FAIpQLSetrp4k3jayuz1XTyadcSMmc0OmOXZA9egznKH9b2uCBX832A/viewform',
+  chairman:
+    'https://docs.google.com/forms/d/e/1FAIpQLSfBEPVm0hUVlH0ZAgaE0tZ_yVRj6HXWZl4pIOfOmmKFhyOd1g/viewform',
+  coach:
+    'https://docs.google.com/forms/d/e/1FAIpQLSdcYNlirn4FNanzzEzEbRHEquWWMmj8jJBbzfF7aKAD2LmdcA/viewform',
+  board:
+    'https://docs.google.com/forms/d/e/1FAIpQLSd89MH1y-8_7PXUBKcp78YJZmzg08ttJ4mjYO3IdcIUdXc9GA/viewform',
+  coordinator:
+    'https://docs.google.com/forms/d/e/1FAIpQLSc8TIj8rh2dSmRsYpNHHJRIBvOSaDm6Dzz9NQhBVOtOeX_7zQ/viewform',
+} as const
+
+export const DIRECTOR_INDEED_URL =
+  'https://www.indeed.com/m/viewjob?jk=78952d4d85585af2'
+
+export const WHATSAPP_URL =
+  'https://wa.me/13858421794?text=Hi%20Spider%20Sports%20Club%2C%20I%27d%20like%20to%20know%20more%20about%20winter%20indoor%20teams.'
+
+/** Short dated updates for the homepage news module. Add new items at the top. */
+export interface NewsUpdate {
+  date: string
+  title: string
+  body: string
+}
+
+export const NEWS_UPDATES: NewsUpdate[] = [
+  {
+    date: 'Nov 15, 2026',
+    title: 'New Spider logo launches',
+    body: 'The new Spider logo launches across the website, Instagram, and Facebook.',
+  },
+  {
+    date: 'Nov 14, 2026',
+    title: 'Winter indoor teams are forming now',
+    body: 'We meet and play — U12, U14, U16, girls and boys. Tell us you are in via the interest form.',
+  },
 ]
 
 /** Demo teams matching the SQL seed data — used as a fallback when Supabase is not configured. */
