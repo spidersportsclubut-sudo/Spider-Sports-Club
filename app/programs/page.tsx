@@ -1,21 +1,41 @@
-import Link from 'next/link'
 import {
   CHARACTER_STANDARDS,
   CLUB,
   DIVISIONS,
   FEE_FACTS,
+  FORM_LINKS,
   TRYOUT_PATHWAY,
 } from '@/lib/data'
 
 export const metadata = {
   title: 'Programs | Spider Sports Club',
   description:
-    'SSC program details: Girls and Boys U12, U14, and U16 divisions, training schedule, fees, tryout pathway, and character standards.',
+    'SSC program details: Girls and Boys U12, U14, and U16 divisions, training schedule, fees, the outdoor tryout pathway (May), and character standards. Winter 2026–27 indoor teams meet and play — no tryouts.',
 }
 
 export default function ProgramsPage() {
   return (
     <div className="bg-zinc-950">
+      {/* Winter 2026–27 notice — frames everything below as the outdoor program */}
+      <section className="border-b border-red-900/40 bg-red-950/40">
+        <div className="mx-auto max-w-6xl px-4 py-4 text-center sm:px-6">
+          <p className="text-sm leading-relaxed text-red-100 sm:text-base">
+            <span className="font-bold">Winter 2026–27:</span> our indoor
+            teams meet and play while the roster forms — no tryouts, no
+            training sessions yet. The indoor league is announced once the
+            roster forms.{' '}
+            <a
+              href={FORM_LINKS.interest}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-white underline underline-offset-4"
+            >
+              Tell us you&apos;re in →
+            </a>
+          </p>
+        </div>
+      </section>
+
       {/* Page hero */}
       <section className="border-b border-zinc-800 bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.14),transparent_60%)]">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
@@ -61,11 +81,11 @@ export default function ProgramsPage() {
         </div>
       </section>
 
-      {/* Training facts */}
+      {/* Training facts — outdoor program */}
       <section className="border-y border-zinc-800 bg-zinc-900/40">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <h2 className="text-3xl font-bold tracking-tight text-white">
-            Training & matches
+            Training &amp; matches — outdoor program
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[
@@ -119,14 +139,16 @@ export default function ProgramsPage() {
         </ul>
       </section>
 
-      {/* Tryout pathway */}
+      {/* Outdoor pathway — tryouts in May */}
       <section className="border-y border-zinc-800 bg-zinc-900/40">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <h2 className="text-3xl font-bold tracking-tight text-white">
-            The tryout pathway
+            The outdoor pathway — tryouts in May
           </h2>
           <p className="mt-3 max-w-2xl text-zinc-400">
-            Every SSC journey starts with earning the badge.
+            Every SSC outdoor journey starts with earning the badge. There
+            are no winter tryouts — winter indoor teams meet and play while
+            the roster forms.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {TRYOUT_PATHWAY.map((step, i) => (
@@ -185,15 +207,17 @@ export default function ProgramsPage() {
             Ready to earn the badge?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-red-100">
-            Registration starts with a tryout evaluation. Take the first step
-            today.
+            Winter indoor teams are forming now. Meet and play with us —
+            tell us you&apos;re in.
           </p>
-          <Link
-            href="/register"
+          <a
+            href={FORM_LINKS.interest}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-6 inline-block rounded-md bg-white px-8 py-3.5 text-base font-semibold text-red-700 transition-colors hover:bg-red-50"
           >
-            Register Now
-          </Link>
+            Tell us you&apos;re in
+          </a>
         </div>
       </section>
     </div>

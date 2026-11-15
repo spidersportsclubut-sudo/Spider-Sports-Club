@@ -89,18 +89,31 @@ const [step, setStep] = useState(1)
           .eq('division', division)
         if (fetchError || !data) throw new Error('teams fetch failed')
         if (!cancelled) {
+          // Demo seed teams are never offered as selectable teams — only
+          // real teams from the database are shown.
           setTeams(
-            data.map((t) => ({
-              id: t.id as string,
-              name: t.name as string,
-              division: t.division as string,
-              city: (t.city as string) ?? '',
-            }))
+            data
+              .map((t) => ({
+                id: t.id as string,
+                name: t.name as string,
+                division: t.division as string,
+                city: (t.city as string) ?? '',
+              }))
+              .filter(
+                (t) =>
+                  !DEMO_TEAMS.some(
+                    (d) =>
+                      d.name === t.name &&
+                      d.division === t.division &&
+                      d.city === t.city
+                  )
+              )
           )
         }
       } catch {
-        // Supabase not configured or fetch failed — fall back to demo teams.
-        if (!cancelled) setTeams(DEMO_TEAMS.filter((t) => t.division === division))
+        // Supabase not configured or fetch failed — no teams to offer.
+        // Never fall back to demo teams; the picker says so honestly.
+        if (!cancelled) setTeams([])
       }
     }
     setTeamId('')
@@ -380,7 +393,8 @@ const [step, setStep] = useState(1)
                   ))}
                 </select>
                 <p className="mt-1.5 text-xs text-zinc-500">
-                  Final team placement is confirmed by the coach after evaluation.
+                  Final team placement is confirmed by the club once teams
+                  form.
                 </p>
               </div>
             </div>

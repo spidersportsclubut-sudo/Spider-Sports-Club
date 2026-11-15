@@ -53,28 +53,29 @@ export const FAQS: Faq[] = [
     id: 'training',
     label: 'How often is training?',
     keywords: ['often', 'practice', 'session', 'week', 'game'],
-    answer: 'Three training sessions a week, with games on weekends.',
+    answer:
+      'Our outdoor program trains two sessions a week, with games on weekends. For winter 2026–27 indoor, teams meet and play while the roster forms — no training sessions yet.',
   },
   {
     id: 'tryouts',
     label: 'When are tryouts?',
     keywords: ['tryout', 'trial', 'join the team', 'announced', 'fee'],
     answer:
-      "We're forming a team for the winter indoor season, and tryout dates, location, and fee will be announced soon. Leave your name and contact and we'll let you know as soon as they're set.",
+      'No winter tryouts — winter indoor is meet and play. Tell us you are in through the interest form and we will let you know when the indoor league is announced. Outdoor tryouts are in May.',
   },
   {
     id: 'guarantee',
     label: 'Can you guarantee a roster spot?',
     keywords: ['guarantee', 'guaranteed', 'promise', 'certain'],
     answer:
-      "No — roster spots are decided through tryouts and evaluation, so I can't guarantee a place. Leave your contact and we'll notify you when tryouts are announced.",
+      "No — I can't guarantee a place. For the outdoor season, roster spots are decided through tryouts and evaluation in May. For winter indoor, teams form through the interest form — leave your contact and we'll be in touch.",
   },
   {
     id: 'evaluation',
     label: 'How are players evaluated?',
     keywords: ['evaluat', 'score', '15-point', '15 point', 'pillar', 'keep', 'spot'],
     answer:
-      'Players are evaluated on a 15-point system across four pillars: Technical, Tactical, Physical, and Psychological. A score of 15 keeps a roster spot.',
+      'For the outdoor season, players are evaluated on a 15-point system across four pillars: Technical, Tactical, Physical, and Psychological. A score of 15 keeps a roster spot.',
   },
   {
     id: 'residency',
@@ -103,7 +104,7 @@ export const FAQS: Faq[] = [
       'bluffdale',
     ],
     answer:
-      'We serve Herriman, Riverton, Daybreak, West Jordan, Bluffdale, Draper, Sandy, Midvale, and South Jordan. The training field for the winter team will be announced with the tryouts.',
+      'We serve Herriman, Riverton, Daybreak, West Jordan, Bluffdale, Draper, Sandy, Midvale, and South Jordan. The winter indoor league and venue are announced once the roster forms.',
   },
   {
     id: 'register',
@@ -117,7 +118,7 @@ export const FAQS: Faq[] = [
     label: 'Who are the coaches?',
     keywords: ['coach'],
     answer:
-      'Each team has one dedicated coach. Our coaches are hired through screening, interviews, and a 30-day onboarding program. Coach names will be announced before tryouts.',
+      'Each team has one dedicated coach. Our coaches are hired through screening, interviews, and a 30-day onboarding program. We are hiring our Club Director and coaches now — coach names are announced once they are hired.',
   },
   {
     id: 'difference',

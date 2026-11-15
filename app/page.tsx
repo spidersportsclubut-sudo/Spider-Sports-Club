@@ -115,7 +115,7 @@ export default function Home() {
               src="/images/what-we-are.png"
               width={1080}
               height={1350}
-              alt="What Spider Sports Club is: one pillar a week over the four-week month — Week 1 Technical, Week 2 Tactical, Week 3 Physical, Week 4 Psychological — with two training sessions a week, weekend matches, U12, U14 and U16 girls and boys divisions, 18 players max per team, and one dedicated coach per team."
+              alt="What Spider Sports Club is — our outdoor training method: one pillar a week over the four-week month — Week 1 Technical, Week 2 Tactical, Week 3 Physical, Week 4 Psychological — with two training sessions a week, weekend matches, U12, U14 and U16 girls and boys divisions, 18 players max per team, and one dedicated coach per team."
               className="h-auto w-full rounded-2xl border border-zinc-800"
               priority
             />
