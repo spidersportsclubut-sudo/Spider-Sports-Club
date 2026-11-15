@@ -107,6 +107,16 @@ export default async function Home() {
               Register Now
             </Link>
           </div>
+          <div className="mt-12">
+            <Image
+              src="/images/ssc-website-hero-street-action-2026-11-14.webp"
+              width={2240}
+              height={1120}
+              alt="Spider Sports Club players in Spider kits playing soccer on a street court with a graffiti and spider-web wall, in grunge black-and-white with red accents."
+              className="h-auto w-full rounded-2xl border border-zinc-800"
+              priority
+            />
+          </div>
         </div>
       </section>
 
@@ -248,6 +258,15 @@ export default async function Home() {
           title="SSC teams on the pitch"
           sub="Squads currently representing the club across the valley."
         />
+        <div className="mb-10">
+          <Image
+            src="/images/ssc-website-action-street-2026-11-14.webp"
+            width={1920}
+            height={1280}
+            alt="Two Spider Sports Club players chasing the soccer ball on a street court with a graffiti spider-web wall, in grunge black-and-white with red accents."
+            className="h-auto w-full rounded-2xl border border-zinc-800"
+          />
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {teams.map((team) => (
             <div
@@ -323,6 +342,15 @@ export default async function Home() {
       {/* Final CTA */}
       <section className="border-t border-zinc-800 bg-red-600">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
+          <div className="mb-8 flex justify-center">
+            <Image
+              src="/images/ssc-spider-mark-red-2026-11-14.webp"
+              width={1616}
+              height={1296}
+              alt="The Spider Sports Club spider mark in red on black."
+              className="h-28 w-28 rounded-full border border-red-400 object-cover"
+            />
+          </div>
           <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Ready to wear the badge?
           </h2>
