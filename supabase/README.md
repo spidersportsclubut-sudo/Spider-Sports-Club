@@ -1,6 +1,10 @@
 # Spider Sports Club — Supabase Setup
 
-Database schema lives in `migrations/0001_initial_schema.sql`.
+Database schema lives in `migrations/0001_initial_schema.sql`, with later
+migrations in order: `0002_bot_messages.sql`, `0003_admin_jobs_drafts.sql`,
+`0004_hiring_portal.sql` (hiring portal — applications, answers, videos,
+decision log, and the private `candidate-videos` storage bucket). Run each
+new migration in the SQL editor the same way as 0001.
 
 ## 1. Create the Supabase project
 

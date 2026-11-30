@@ -37,7 +37,12 @@ export default function LoginPage() {  useEffect(() => {
       setError(signInError.message)
       return
     }
-    router.push('/dashboard')
+    // Respect ?next= (e.g. /staff/admin sent us here) — only same-site paths.
+    const params = new URLSearchParams(window.location.search)
+    const next = params.get('next')
+    const dest =
+      next && next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard'
+    router.push(dest)
     router.refresh()
   }
 

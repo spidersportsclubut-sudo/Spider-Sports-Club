@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/programs', label: 'Programs' },
   { href: '/about', label: 'About' },
   { href: '/leadership', label: 'Leadership' },
+  { href: '/careers', label: 'Careers' },
   { href: '/faq', label: 'FAQ' },
   { href: '/register', label: 'Register' },
   { href: '/login', label: 'Team Login' },

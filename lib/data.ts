@@ -15,7 +15,7 @@ export const CLUB = {
   paymentWindow: 'the 1st and the 5th of each month',
   maxPlayersPerTeam: 18,
   trainingFrequency: 'Twice a week',
-  sessionLength: '90-minute',
+  sessionLength: '60-minute',
   matchDays: 'Weekends',
 } as const
 
