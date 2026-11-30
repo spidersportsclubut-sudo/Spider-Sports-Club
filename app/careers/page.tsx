@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ROLES, ROLE_IDS, VIDEO_SECONDS_PER_QUESTION } from '@/lib/hiring/questions';
+import { ROLES, ROLE_IDS, videoSecondsFor } from '@/lib/hiring/questions';
 
 export const metadata: Metadata = {
   title: 'Careers | Spider Sports Club',
   description:
-    'Join Spider Sports Club — Youth Soccer Coach, Club Director, and Club Coordinator roles in Salt Lake City, Utah. Apply on our website: written questions, then 15-second video answers.',
+    'Join Spider Sports Club — Youth Soccer Coach, Director of Coaching, and Club Coordinator roles in Salt Lake City, Utah. Apply on our website: written questions, then video answers.',
 };
 
 export default function CareersPage() {
@@ -24,12 +24,10 @@ export default function CareersPage() {
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-zinc-400">
           <li>Apply on this page — your details, then the written questions for the role.</li>
           <li>
-            Record a short video answer for each video question — {VIDEO_SECONDS_PER_QUESTION}{' '}
-            seconds each, one take, and it locks in when the time is up. There is no phone
-            interview instead of video: if you cannot record a video, we cannot move
-            forward.
+            Record a short video answer for each video question — one take, and it locks
+            in when the time is up.
           </li>
-          <li>We review your answers and videos, and we decide whether to meet you.</li>
+          <li>We review everything and invite the candidates we want to meet for a live conversation.</li>
         </ol>
       </section>
 
@@ -55,7 +53,7 @@ export default function CareersPage() {
               <p className="mt-1 text-xs text-zinc-500">
                 {role.written.length} written questions
                 {role.video
-                  ? ` · ${role.video.length} video questions, ${VIDEO_SECONDS_PER_QUESTION} seconds each`
+                  ? ` · ${role.video.length} video question${role.video.length === 1 ? '' : 's'}, ${videoSecondsFor(role)} seconds${role.video.length === 1 ? '' : ' each'}`
                   : ' · video questions coming soon'}
               </p>
               <Link

@@ -29,11 +29,18 @@ export interface HiringRole {
   written: string[];
   /** null = video step pending (Coordinator). */
   video: string[] | null;
+  /** Seconds allowed per video answer for this role (default 15). */
+  videoSecondsPerQuestion?: number;
   videoPendingNote?: string;
 }
 
 export const VIDEO_SECONDS_PER_QUESTION = 15;
 export const VIDEO_QUESTIONS_PER_CANDIDATE = 4;
+
+/** Seconds allowed per video answer for a role — the Director gets one 60-second intro. */
+export function videoSecondsFor(role: HiringRole): number {
+  return role.videoSecondsPerQuestion ?? VIDEO_SECONDS_PER_QUESTION;
+}
 
 export const ROLES: Record<RoleId, HiringRole> = {
   coach: {
@@ -66,12 +73,12 @@ export const ROLES: Record<RoleId, HiringRole> = {
   },
   director: {
     id: 'director',
-    title: 'Club Director (Director of Coaching)',
+    title: 'Director of Coaching (Club Director)',
     shortTitle: 'Director',
     blurb:
       'Run the soccer side of Spider Sports Club. The club is already being built — curriculum, systems, brand, website, field and league tracks in place. You join the build and lead the soccer side — the coaches, the teams, and the standard.',
     payLine:
-      'Part-time, W-2 employee — $5,000 base a year (paid monthly) + $600/month per team stabilized at 18 players. One team: $12,200 a year; two teams: $15,800; six teams: $30,200.',
+      'Part-time, W-2 employee — $12,200 a year with one team, up to $30,200 with six teams. Base $5,000 a year (paid monthly) + $600/month per team stabilized at 18 players.',
     duties: [
       'Join the build already underway: recruit and onboard the first coaches, run meet-and-play through the winter indoor league, and form the first teams for spring.',
       'Recruit, support, and hold coaches to the club standard.',
@@ -81,17 +88,15 @@ export const ROLES: Record<RoleId, HiringRole> = {
       'What teams and coaches have you led, and at what level? Give numbers: teams, players, coaches.',
       'Tell us about a program you ran end to end — recruiting, season rollout, parent communication. What did you build or fix, and what did it look like a season later?',
       'Our club is already being built — curriculum, systems, brand, website, field and league tracks in place. What does "run the soccer side" mean to you, in your first month?',
-      'Your first month with us: how would you form and stabilize 1–4 teams, one qualified coach per team, 18 players per team?',
+      'Your first 90 days with us: recruit and onboard the first coaches, run meet-and-play through the winter indoor league, and form the first teams for spring. What would your first 90 days look like, week by week?',
       'How do you recruit and keep good coaches? How do you handle a coach who is not meeting the standard?',
       'A parent complains about playing time or a coaching decision. How do you handle it?',
       'Is there anything about the role as posted — part-time, W-2 employee, background check — that does not work for you?',
     ],
     video: [
       'Tell us about yourself and why you want to run the soccer side of Spider Sports Club.',
-      'Walk us through your availability and location — based in the Salt Lake Valley? Which hours can you give, and when could you start?',
-      "What licenses do you hold, and what's your coaching background?",
-      'This role pays a $5,000 base a year plus $600 a month per team stabilized at 18 players, part-time, as a W-2 employee. Is that a model you can work with?',
     ],
+    videoSecondsPerQuestion: 60,
   },
   coordinator: {
     id: 'coordinator',

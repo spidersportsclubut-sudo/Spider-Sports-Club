@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ROLES, ROLE_IDS, isRoleId } from '@/lib/hiring/questions';
+import { ROLES, ROLE_IDS, isRoleId, videoSecondsFor } from '@/lib/hiring/questions';
 import ApplyFlow from './ApplyFlow';
 
 export function generateStaticParams() {
@@ -16,7 +16,7 @@ export async function generateMetadata({
   if (!isRoleId(role)) return { title: 'Apply | Spider Sports Club' };
   return {
     title: `Apply — ${ROLES[role].title} | Spider Sports Club`,
-    description: `Apply for the ${ROLES[role].title} role at Spider Sports Club. Written questions, then 15-second video answers.`,
+    description: `Apply for the ${ROLES[role].title} role at Spider Sports Club. Written questions, then ${videoSecondsFor(ROLES[role])}-second video answers.`,
     robots: { index: false, follow: false },
   };
 }

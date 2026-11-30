@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import {
-  VIDEO_SECONDS_PER_QUESTION,
+  videoSecondsFor,
   type HiringRole,
 } from '@/lib/hiring/questions';
 
@@ -18,7 +18,7 @@ type VideoState =
   | 'error'; // upload failed — retry the upload (not a re-record)
 
 const VIDEO_BUCKET = 'candidate-videos';
-const VIDEO_BITRATE = 500000; // ~500 kbps → ~1 MB per 15-second clip
+const VIDEO_BITRATE = 500000; // ~500 kbps → ~1 MB per 15-second clip, ~4 MB per 60-second clip
 const MAX_RESUME_BYTES = 10 * 1024 * 1024;
 
 const inputClass =
@@ -80,9 +80,10 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
 
   // Step 3 — video
   const videoQuestions = role.video ?? [];
+  const videoSeconds = videoSecondsFor(role);
   const [questionIdx, setQuestionIdx] = useState(0);
   const [videoState, setVideoState] = useState<VideoState>('ready');
-  const [remaining, setRemaining] = useState(VIDEO_SECONDS_PER_QUESTION);
+  const [remaining, setRemaining] = useState(videoSeconds);
   const [lockedUrls, setLockedUrls] = useState<Record<number, string>>({});
   const [videoError, setVideoError] = useState<string | null>(null);
 
@@ -90,7 +91,7 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const remainingRef = useRef(VIDEO_SECONDS_PER_QUESTION);
+  const remainingRef = useRef(videoSeconds);
   const blobRef = useRef<Blob | null>(null);
   const videoElRef = useRef<HTMLVideoElement | null>(null);
   const applicationIdRef = useRef<string | null>(null);
@@ -297,8 +298,8 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
       void uploadClip(blob);
     };
     recorder.start(250);
-    remainingRef.current = VIDEO_SECONDS_PER_QUESTION;
-    setRemaining(VIDEO_SECONDS_PER_QUESTION);
+    remainingRef.current = videoSeconds;
+    setRemaining(videoSeconds);
     setVideoState('recording');
     timerRef.current = setInterval(() => {
       remainingRef.current -= 1;
@@ -331,7 +332,7 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
         question_no: idx + 1,
         question_text: question,
         storage_path: path,
-        duration_sec: VIDEO_SECONDS_PER_QUESTION,
+        duration_sec: videoSeconds,
       });
       if (insertError) throw new Error(insertError.message);
       setLockedUrls((prev) => ({ ...prev, [idx]: URL.createObjectURL(blob) }));
@@ -344,7 +345,7 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
         } else {
           setQuestionIdx(idx + 1);
           setVideoState('ready');
-          setRemaining(VIDEO_SECONDS_PER_QUESTION);
+          setRemaining(videoSeconds);
         }
       }, 1200);
     } catch (err) {
@@ -516,9 +517,10 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
               <p className="text-sm leading-relaxed text-zinc-400">
                 Question {questionIdx + 1} of {videoQuestions.length} — read it, take
                 your time to prepare, then press Record when you are ready. You get{' '}
-                {VIDEO_SECONDS_PER_QUESTION} seconds, one take. When the time is up your
+                {videoSeconds} seconds, one take. When the time is up your
                 answer locks in and we move to the next question. There is no re-record
-                and no skip.
+                and no skip. There is no phone interview instead of video: if you cannot
+                record a video, we cannot move forward.
               </p>
 
               {!supported() ? (
@@ -555,8 +557,8 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
                     {videoState === 'ready' && (
                       <div className="absolute inset-0 flex items-center justify-center bg-black/60 p-4 text-center">
                         <p className="text-sm text-zinc-300">
-                          Press Record when you are ready — your camera turns on and the
-                          15-second countdown starts.
+                          Press Record when you are ready — your camera turns on and the{' '}
+                          {videoSeconds}-second countdown starts.
                         </p>
                       </div>
                     )}
@@ -578,7 +580,7 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
                   <div className="mt-4 flex gap-2">
                     {videoState === 'ready' && (
                       <button type="button" onClick={() => void startRecording()} className={buttonClass}>
-                        Record your answer — {VIDEO_SECONDS_PER_QUESTION} seconds
+                        Record your answer — {videoSeconds} seconds
                       </button>
                     )}
                     {videoState === 'recording' && (
@@ -604,7 +606,7 @@ export default function ApplyFlow({ role }: { role: HiringRole }) {
                   </div>
                   <p className="mt-3 text-center text-xs text-zinc-500">
                     {Object.keys(lockedUrls).length} of {videoQuestions.length} answers locked in ·{' '}
-                    {videoQuestions.length * VIDEO_SECONDS_PER_QUESTION} seconds total per candidate
+                    {videoQuestions.length * videoSeconds} seconds total per candidate
                   </p>
                 </div>
               )}
