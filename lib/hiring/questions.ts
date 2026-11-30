@@ -99,7 +99,7 @@ export const ROLES: Record<RoleId, HiringRole> = {
     shortTitle: 'Coordinator',
     blurb:
       'Keep the club running — registrations, schedules, families, and messages. You are the person who makes sure nothing drops: people, dates, forms, all of it.',
-    payLine: 'Pay and type are still being decided by the club.',
+    payLine: 'Compensation is a negotiated payment arrangement — discussed at interview.',
     duties: [
       'Track registrations, schedules, and family messages without dropping any.',
       'Talk to parents and families — in person, by phone, and in writing.',
@@ -112,7 +112,7 @@ export const ROLES: Record<RoleId, HiringRole> = {
       'What tools have you used (spreadsheets, forms, calendars, messaging apps)?',
       'Availability: which days and hours can you give, and when could you start?',
       'Do you speak Spanish? (A plus, not a requirement.)',
-      "This role's pay and type are still being decided by the club. Are you open to a volunteer role while that is settled?",
+      'Compensation for this role is a negotiated payment arrangement, discussed at interview. Are you comfortable with that?',
       'Is there anything that would stop you passing a background check?',
     ],
     video: null,
