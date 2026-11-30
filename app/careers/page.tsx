@@ -5,7 +5,7 @@ import { ROLES, ROLE_IDS, videoSecondsFor } from '@/lib/hiring/questions';
 export const metadata: Metadata = {
   title: 'Careers | Spider Sports Club',
   description:
-    'Join Spider Sports Club — Youth Soccer Coach, Director of Coaching, and Club Coordinator roles in Salt Lake City, Utah. Apply on our website: written questions, then video answers.',
+    'Join Spider Sports Club — Youth Soccer Coach, Club Director, and Club Coordinator roles in Salt Lake City, Utah. Apply on our website: written questions, then video answers.',
 };
 
 export default function CareersPage() {

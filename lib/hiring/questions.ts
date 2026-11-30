@@ -73,7 +73,7 @@ export const ROLES: Record<RoleId, HiringRole> = {
   },
   director: {
     id: 'director',
-    title: 'Director of Coaching (Club Director)',
+    title: 'Club Director',
     shortTitle: 'Director',
     blurb:
       'Run the soccer side of Spider Sports Club. The club is already being built — curriculum, systems, brand, website, field and league tracks in place. You join the build and lead the soccer side — the coaches, the teams, and the standard.',
