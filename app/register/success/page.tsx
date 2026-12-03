@@ -2,13 +2,9 @@
 
 import { Suspense } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
 import { CLUB } from '@/lib/data'
 
 function SuccessContent() {
-  const params = useSearchParams()
-  const sessionId = params.get('session_id')
-
   return (
     <main className="min-h-screen bg-zinc-950 px-4 py-16 text-zinc-100">
       <div className="mx-auto w-full max-w-xl text-center">
@@ -16,12 +12,11 @@ function SuccessContent() {
           <span className="text-3xl font-bold text-red-500">✓</span>
         </div>
         <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          {sessionId ? 'Payment confirmed' : 'Registration received'}
+          Registration received
         </h1>
         <p className="mt-3 text-zinc-400">
-          {sessionId
-            ? `Your first month of ${CLUB.name} dues is set up. Welcome to the club!`
-            : `Your ${CLUB.name} registration has been received. We’ll confirm payment shortly.`}
+          Your registration has been received. We&apos;re confirming your payment
+          now and will email you once it&apos;s verified.
         </p>
 
         <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 text-left shadow-xl">
