@@ -76,11 +76,11 @@ export const ROLES: Record<RoleId, HiringRole> = {
     title: 'Club Director',
     shortTitle: 'Director',
     blurb:
-      'Run the soccer side of Spider Sports Club. The club is already being built — curriculum, systems, brand, website, field and league tracks in place. You join the build and lead the soccer side — the coaches, the teams, and the standard.',
+      'Run the soccer side of Spider Sports Club. The infrastructure is already built — Handbook, code of conduct, curriculum, and how payments are allocated are all in place. Your first job: find the coaches and fill the teams in Salt Lake County, getting people into their roles.',
     payLine:
-      'Part-time, W-2 employee — $12,200 a year with one team, up to $30,200 with six teams. Base $5,000 a year (paid monthly) + $600/month per team stabilized at 18 players.',
+      'Part-time, W-2 employee — $12,200 a year with one team, up to $30,200 with six teams. Base $5,000 a year (paid monthly) + $600/month for the first team at 18 players + $300/month for each additional team.',
     duties: [
-      'Join the build already underway: recruit and onboard the first coaches, run meet-and-play through the winter indoor league, and form the first teams for spring.',
+      'Find the coaches and fill the teams in Salt Lake County — recruit and onboard the first coaches, run meet-and-play through the winter indoor league, and form the first teams for spring.',
       'Recruit, support, and hold coaches to the club standard.',
       'Own parent communication and the soccer program end to end.',
     ],

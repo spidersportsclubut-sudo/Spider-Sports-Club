@@ -12,7 +12,7 @@ const ROLES = [
     title: 'Club Director',
     status: 'Now hiring',
     detail:
-      'The person who runs the club day to day, hires the coaches, holds them accountable, and builds the teams.',
+      'The person who runs the club day to day. First job: find the coaches and fill the teams in Salt Lake County, getting people into their roles — the Handbook, code of conduct, curriculum, and payment setup are already built.',
     form: FORM_LINKS.director,
     formLabel: 'Apply — Director form',
     extra: {
