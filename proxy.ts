@@ -7,6 +7,21 @@ import { NextResponse, type NextRequest } from 'next/server'
  * configured yet, it simply passes the request through.
  */
 export default async function proxy(request: NextRequest) {
+  // drills.spidersportsclub.com serves the Drill Pack landing page (/drills).
+  // Only the subdomain root is rewritten; asset paths (sample PDF, cover
+  // image) and all other hosts pass through untouched.
+  // NOTE: use the Host header, not nextUrl.hostname — the header is the
+  // ground truth for virtual hosting (verified by local test).
+  const host = request.headers.get('host') ?? ''
+  const hostname = host.split(':')[0]
+  const isDrillsHost =
+    hostname === 'drills.spidersportsclub.com' ||
+    hostname.endsWith('.drills.spidersportsclub.com') ||
+    hostname === 'drills.localhost'
+  if (isDrillsHost && request.nextUrl.pathname === '/') {
+    return NextResponse.rewrite(new URL('/drills', request.url))
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !anonKey) {
