@@ -1,5 +1,5 @@
 /**
- * Spider Coordinator — the Club Coordinator as a Spider Agent.
+ * Spider PR — PR and Club Coordinator as one Spider Agent.
  *
  * SINGLE SOURCE OF TRUTH for the agent's display name, greeting,
  * escalation contact, and approved answers. The widget answers ONLY from
@@ -21,10 +21,10 @@
  *   and already public on the careers page.
  */
 
-export const BOT_NAME = 'Spider Coordinator'
+export const BOT_NAME = 'Spider PR'
 
 export const GREETING =
-  "Hi! I'm the Spider Coordinator — Spider Sports Club's coordinator agent. Ask me about programs, winter meet-and-play, fees, tryouts, or joining the team — or leave a message for the club team."
+  "Hi! I'm Spider PR — coordinator and PR for Spider Sports Club. Ask me about programs, winter meet-and-play, fees, tryouts, or joining the team — or leave a message for the club team."
 
  /** Escalation contact for captured messages. Club address only — never a personal address. */
 export const ESCALATION_EMAIL = 'info@spidersportsclub.com'
