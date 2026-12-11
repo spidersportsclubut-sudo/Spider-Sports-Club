@@ -19,10 +19,11 @@ type ChatMessage = {
 type FormStatus = 'idle' | 'saving' | 'saved' | 'failed'
 
 /**
- * Spider PR — v1 guided FAQ chat widget.
+ * Spider Coordinator — the Club Coordinator as a Spider Agent.
  *
  * Guided FAQ only: quick-question buttons plus keyword matching to the
- * approved answers in lib/bot/config. No AI-generated text. When nothing
+ * approved answers in lib/bot/config — the single source of truth
+ * for everything the agent tells visitors. No AI-generated text. When nothing
  * matches, the widget says so plainly and captures the visitor's name,
  * contact, and question into the bot_messages table (see
  * supabase/migrations/0002_bot_messages.sql) for the club team to follow
@@ -225,7 +226,7 @@ export default function SpiderPrChat() {
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder="Ask something else…"
-              aria-label="Ask Spider PR a question"
+              aria-label={`Ask ${BOT_NAME} a question`}
               className="min-w-0 flex-1 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white"
             />
             <button
