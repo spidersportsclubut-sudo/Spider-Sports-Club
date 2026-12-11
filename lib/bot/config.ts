@@ -24,7 +24,7 @@
 export const BOT_NAME = 'Spider PR'
 
 export const GREETING =
-  "Hi! I'm Spider PR — coordinator and PR for Spider Sports Club. Ask me about programs, winter meet-and-play, fees, tryouts, or joining the team — or leave a message for the club team."
+  "Hi, I'm Spider PR - Club Coordinator for SSC."
 
  /** Escalation contact for captured messages. Club address only — never a personal address. */
 export const ESCALATION_EMAIL = 'info@spidersportsclub.com'
