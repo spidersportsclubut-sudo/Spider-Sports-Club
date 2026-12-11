@@ -160,8 +160,6 @@ export const FORM_LINKS = {
     'https://docs.google.com/forms/d/e/1FAIpQLSdcYNlirn4FNanzzEzEbRHEquWWMmj8jJBbzfF7aKAD2LmdcA/viewform',
   board:
     'https://docs.google.com/forms/d/e/1FAIpQLSd89MH1y-8_7PXUBKcp78YJZmzg08ttJ4mjYO3IdcIUdXc9GA/viewform',
-  coordinator:
-    'https://docs.google.com/forms/d/e/1FAIpQLSc8TIj8rh2dSmRsYpNHHJRIBvOSaDm6Dzz9NQhBVOtOeX_7zQ/viewform',
 } as const
 
 export const DIRECTOR_INDEED_URL =

@@ -8,26 +8,23 @@
  * Sources:
  *   Coach written + video — ssc-coach-indeed-screener-next-step-2026-11-20.md
  *   Director written + video — ssc-director-indeed-screener-next-step-2026-11-20.md
- *   Coordinator written — Interview Conductor skill §1 (8-question
- *     pre-screen), via ssc-coordinator-interview-script-scorecard-2026-11-19.md.
- *     Coordinator video set is still TBD (needs the rebuild) — the role
- *     runs written-only and the video step is marked pending. Do NOT
- *     invent video questions for it.
+ *   Club Coordinator role removed 2026-12-11 — Spider PR (the website
+ *     agent) holds the coordinator job now; no human posting.
  */
 
-export type RoleId = 'coach' | 'director' | 'coordinator';
+export type RoleId = 'coach' | 'director';
 
 export interface HiringRole {
   id: RoleId;
   title: string;
   shortTitle: string;
   blurb: string;
-  /** Plain-language pay line. Coordinator: pay undecided — no number, ever. */
+  /** Plain-language pay line, as decided and public. */
   payLine: string;
   /** What the role does, in plain words. */
   duties: string[];
   written: string[];
-  /** null = video step pending (Coordinator). */
+  /** null = no video step for this role. */
   video: string[] | null;
   /** Seconds allowed per video answer for this role (default 15). */
   videoSecondsPerQuestion?: number;
@@ -98,38 +95,12 @@ export const ROLES: Record<RoleId, HiringRole> = {
     ],
     videoSecondsPerQuestion: 60,
   },
-  coordinator: {
-    id: 'coordinator',
-    title: 'Club Coordinator',
-    shortTitle: 'Coordinator',
-    blurb:
-      'Keep the club running — registrations, schedules, families, and messages. You are the person who makes sure nothing drops: people, dates, forms, all of it.',
-    payLine: 'Compensation is a negotiated payment arrangement — discussed at interview.',
-    duties: [
-      'Track registrations, schedules, and family messages without dropping any.',
-      'Talk to parents and families — in person, by phone, and in writing.',
-      'Keep the club’s trackers, forms, and calendars up to date.',
-    ],
-    written: [
-      'What admin, operations, or coordination work have you done — for a club, a team, a school, or a business?',
-      'How do you keep track of many moving pieces (people, dates, forms) without dropping any?',
-      'How comfortable are you talking to parents and families — in person, by phone, and in writing?',
-      'What tools have you used (spreadsheets, forms, calendars, messaging apps)?',
-      'Availability: which days and hours can you give, and when could you start?',
-      'Do you speak Spanish? (A plus, not a requirement.)',
-      'Compensation for this role is a negotiated payment arrangement, discussed at interview. Are you comfortable with that?',
-      'Is there anything that would stop you passing a background check?',
-    ],
-    video: null,
-    videoPendingNote:
-      'The video questions for this role are still being finalized. You can apply with the written questions now — we will send the video step when it is ready.',
-  },
 };
 
 export const ROLE_IDS = Object.keys(ROLES) as RoleId[];
 
 export function isRoleId(value: string): value is RoleId {
-  return value === 'coach' || value === 'director' || value === 'coordinator';
+  return value === 'coach' || value === 'director';
 }
 
 /** Application statuses. 'received' is the only status the public flow may file. */

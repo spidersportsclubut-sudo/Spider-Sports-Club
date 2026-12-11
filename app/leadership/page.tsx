@@ -4,7 +4,7 @@ import { DIRECTOR_INDEED_URL, FORM_LINKS } from '@/lib/data'
 export const metadata = {
   title: 'Leadership | Spider Sports Club',
   description:
-    'Open leadership roles at Spider Sports Club: Club Director, Club Chairman, Board Member, Coordinator, and Coach. No names yet — these are the roles we are hiring for.',
+    'Open leadership roles at Spider Sports Club: Club Director, Club Chairman, Board Member, and Coach. No names yet — these are the roles we are hiring for.',
 }
 
 const ROLES = [
@@ -35,14 +35,6 @@ const ROLES = [
       'Guides the nonprofit mission and stands up for the community. A volunteer role for neighbors who want to give something back.',
     form: FORM_LINKS.board,
     formLabel: 'Apply — Board Member form',
-  },
-  {
-    title: 'Coordinator',
-    status: 'Now hiring',
-    detail:
-      'Operations and community outreach — the person who helps families hear about the club and keeps the club running.',
-    form: FORM_LINKS.coordinator,
-    formLabel: 'Apply — Coordinator form',
   },
   {
     title: 'Coach',
